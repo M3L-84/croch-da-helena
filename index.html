@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Croch da Helena</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+    :root {
+      --gold: #b89fcc;       /* lilás médio */
+      --gold-light: #ddd0ee; /* lilás claro */
+      --cream: #faf8fd;      /* branco lavanda */
+      --dark: #2d1f3d;       /* roxo escuro profundo */
+      --mid: #6b4f8a;        /* violeta médio */
+      --soft: #f0eaf8;       /* lavanda suave */
+      --green: #3a5c3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      text-align: center;
+      padding: 28px 20px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .tagline {
+      color: #c0a8e0;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #3d2060 50%, var(--mid) 100%);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--gold-light);
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #d0b8e8;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-bar {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wpp {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-wpp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 13px 28px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+    /* SECTION */
+    .section-title {
+      text-align: center;
+      padding: 50px 20px 10px;
+    }
+
+    .section-title h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--mid);
+    }
+
+    .section-title p {
+      color: #9a7ab8;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 30px 24px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* CARD */
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(90,60,20,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(90,60,20,0.15);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+    }
+
+    .card-category {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .card-price {
+      margin-top: 10px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--mid);
+    }
+
+    .card-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #aaa;
+      margin-left: 6px;
+    }
+
+    .card-btn {
+      margin-top: 14px;
+      display: block;
+      width: 100%;
+      background: var(--dark);
+      color: var(--gold-light);
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* BADGE */
+    .badge-wrap { position: relative; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    footer .logo { font-size: 1.4rem; }
+
+    footer p {
+      color: #8a6aaa;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .social-row a {
+      color: #b090d0;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .social-row a:hover { color: var(--gold); }
+
+    /* BANNER */
+    .banner {
+      background: var(--soft);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--mid);
+      border-top: 1px solid #ddd0ee;
+    }
+
+    .banner strong { color: var(--dark); }
+
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 20px 14px 50px; }
+      .card-name { font-size: 0.95rem; }
+      .card-price { font-size: 1.1rem; }
+      .logo { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Croch <span>da Helena</span></div>
+  <div class="tagline">✦ Artesanato feito com amor ✦</div>
+</header>
+
+<section class="hero">
+  <h2>Peças únicas,<br/>feitas à mão para você</h2>
+  <p>Crochê artesanal de alto acabamento — cada peça é exclusiva, produzida sob encomenda com carinho e dedicação.</p>
+  <div class="cta-bar">
+    <a class="btn-wpp" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Vi%20seu%20catálogo%20e%20quero%20fazer%20um%20pedido%20🧶" target="_blank">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.104.543 4.082 1.496 5.8L0 24l6.363-1.467A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.815 9.815 0 01-5.001-1.37l-.36-.213-3.721.858.882-3.618-.233-.373A9.79 9.79 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      Fazer Pedido
+    </a>
+    <a class="btn-outline" href="https://instagram.com" target="_blank">
+      📸 Instagram
+    </a>
+  </div>
+</section>
+
+<div class="banner">
+  <strong>🚚 Encomendas para todo o Brasil</strong> &nbsp;·&nbsp; Pagamento via Pix, cartão ou transferência &nbsp;·&nbsp; Prazo combinado no pedido
+</div>
+
+<div class="section-title">
+  <p>Coleção Atual</p>
+  <h3>Nossas Peças</h3>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="1_tratada.jpg" alt="Conjunto Dourado Franja" />
+      <div class="badge">⭐ Destaque</div>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Conjunto</div>
+      <div class="card-name">Conjunto Dourado com Franja</div>
+      <div class="card-price">R$ 319,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Conjunto%20Dourado%20com%20Franja*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="2_tratada.jpg" alt="Conjunto Amarelo Top Cropped" />
+    </div>
+    <div class="card-body">
+      <div class="card-category">Conjunto</div>
+      <div class="card-name">Conjunto Amarelo Top Cropped</div>
+      <div class="card-price">R$ 299,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Conjunto%20Amarelo%20Top%20Cropped*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="3_tratada.jpg" alt="Conjunto Amarelo Saia Longa" />
+    </div>
+    <div class="card-body">
+      <div class="card-category">Conjunto</div>
+      <div class="card-name">Conjunto Amarelo Saia Longa</div>
+      <div class="card-price">R$ 339,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Conjunto%20Amarelo%20Saia%20Longa*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="4_tratada.jpg" alt="Vestido Off-White Flores" />
+      <div class="badge">🌸 Especial</div>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Vestido</div>
+      <div class="card-name">Vestido Off-White com Flores</div>
+      <div class="card-price">R$ 359,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Vestido%20Off-White%20com%20Flores*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="5_tratada.jpg" alt="Saída de Praia Crochê Branca" />
+    </div>
+    <div class="card-body">
+      <div class="card-category">Saída de Praia</div>
+      <div class="card-name">Saída de Praia Branca com Franja</div>
+      <div class="card-price">R$ 199,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20na%20*Saída%20de%20Praia%20Branca%20com%20Franja*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="6_tratada.jpg" alt="Vestido Longo Off-White Costas" />
+    </div>
+    <div class="card-body">
+      <div class="card-category">Vestido</div>
+      <div class="card-name">Vestido Longo Off-White — Costas Abertas</div>
+      <div class="card-price">R$ 389,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Vestido%20Longo%20Off-White%20Costas%20Abertas*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="7_tratada.jpg" alt="Vestido Crochet Flores Pérola" />
+      <div class="badge">🌼 Novo</div>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Vestido</div>
+      <div class="card-name">Vestido Crochê com Flores e Pérolas</div>
+      <div class="card-price">R$ 419,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Vestido%20Crochê%20com%20Flores%20e%20Pérolas*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="8_tratada.jpg" alt="Vestido Flores Decote Bordado" />
+    </div>
+    <div class="card-body">
+      <div class="card-category">Vestido</div>
+      <div class="card-name">Vestido Flores Bordadas no Decote</div>
+      <div class="card-price">R$ 399,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Vestido%20Flores%20Bordadas%20no%20Decote*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="badge-wrap">
+      <img class="card-img" src="9_tratada.jpg" alt="Vestido Tomara Colorido" />
+      <div class="badge">🌈 Exclusivo</div>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Vestido</div>
+      <div class="card-name">Vestido Tomara-que-Caia Colorido</div>
+      <div class="card-price">R$ 259,00 <span>artesanal</span></div>
+      <a class="card-btn" href="https://wa.me/5575998762487?text=Olá%20Helena!%20Tenho%20interesse%20no%20*Vestido%20Tomara-que-Caia%20Colorido*%20🧶%20Pode%20me%20passar%20mais%20detalhes?" target="_blank">Quero este ✦</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="logo">Croch <span>da Helena</span></div>
+  <div class="social-row">
+    <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+    <a href="https://wa.me/5575998762487" target="_blank">💬 WhatsApp</a>
+  </div>
+  <p>Feito com 🧶 e muito amor &nbsp;·&nbsp; Todos os direitos reservados © 2025</p>
+  <p style="margin-top:8px"><a href="https://wa.me/5575998762487">+55 75 99876-2487</a></p>
+</footer>
+
+</body>
+</html>
